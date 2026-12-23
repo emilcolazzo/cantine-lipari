@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cantine Lipari — Proposta C · Immersiva &amp; Sensoriale | Anteprima Viti Preziose</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0d0908; --night2:#16100e; --earth:#1f1512;
+    --paper:#efe6d8; --paper2:#e4d7c4;
+    --terra:#c26a45; --terra2:#e09a74; --gold:#c9a46a; --wine:#5a1d26;
+    --ink:#1b1310; --muted:#6f625a; --line:rgba(201,164,106,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',-apple-system,sans-serif;background:var(--night);color:var(--paper);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4,.serif{font-family:'Bodoni Moda','Didot',Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+  img,video{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+  .kicker{display:inline-flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  .kicker::before{content:"";width:42px;height:1px;background:var(--gold);opacity:.8}
+  em{font-style:italic}
+
+  .demo-bar{position:sticky;top:0;z-index:70;background:#050303;color:#d9cdbc;font-size:12px;line-height:1.45;padding:9px 20px;text-align:center;border-bottom:1px solid var(--line)}
+  .demo-bar strong{color:var(--terra2);font-weight:600}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .35s,backdrop-filter .35s,border-color .35s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(13,9,8,.88);backdrop-filter:blur(14px);border-color:var(--line)}
+  .nav{max-width:1400px;margin:0 auto;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:40px;width:40px;border-radius:50%;object-fit:cover}
+  .brand span{font-family:'Bodoni Moda',serif;font-size:21px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  nav.links{display:flex;gap:30px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,230,216,.78)}
+  nav.links a:hover{color:var(--terra2)}
+  .nav-r{display:flex;align-items:center;gap:12px}
+  .lang{display:inline-flex;border:1px solid rgba(239,230,216,.3);border-radius:999px;padding:2px}
+  .lang button{border:0;background:transparent;color:rgba(239,230,216,.7);font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+  .lang button.on{background:var(--paper);color:var(--night)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border:1px solid transparent;transition:all .25s}
+  .btn-terra{background:var(--terra);color:#fff}
+  .btn-terra:hover{background:#a85634}
+  .btn-line{border-color:rgba(239,230,216,.55);color:var(--paper)}
+  .btn-line:hover{background:rgba(239,230,216,.1)}
+  .btn-dark{background:var(--ink);color:var(--paper)}
+  .menu-btn{display:none;background:transparent;border:1px solid rgba(239,230,216,.35);color:var(--paper);padding:6px 11px;font-size:16px}
+  .drawer{display:none;background:rgba(13,9,8,.97);padding:10px 24px 26px;border-top:1px solid var(--line)}
+  .drawer.open{display:grid;gap:16px}
+  .drawer a{font-family:'Bodoni Moda',serif;font-size:26px}
+
+  /* HERO full-bleed */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero .bg{position:absolute;inset:-6% 0;background:url('assets/aaaa.jpg') center 40%/cover no-repeat;transform:scale(1.04);animation:drift 18s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.1) translateY(-1.5%)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,8,.55) 0%,rgba(13,9,8,.15) 35%,rgba(13,9,8,.82) 78%,var(--night) 100%),linear-gradient(90deg,rgba(13,9,8,.55),rgba(13,9,8,0) 60%)}
+  .hero-in{position:relative;z-index:2;width:100%;padding:0 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+  .hero h1{font-size:clamp(52px,8.4vw,132px);margin:22px 0 26px;color:#fbf5ea;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  .hero h1 em{color:var(--terra2)}
+  .hero-side{border-left:1px solid var(--line);padding-left:30px;padding-bottom:8px}
+  .hero-side p{font-size:16px;color:rgba(239,230,216,.88);margin-bottom:24px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:34px;margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}
+  .hero-meta div{display:flex;align-items:baseline;gap:10px}
+  .hero-meta b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px;color:var(--gold)}
+  .hero-meta span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,230,216,.72)}
+  .scroll-hint{position:absolute;right:40px;bottom:64px;z-index:3;writing-mode:vertical-rl;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(239,230,216,.6)}
+
+  /* EDITORIAL INTRO */
+  .intro{background:var(--paper);color:var(--ink);padding:130px 0 110px;position:relative}
+  .intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+  .intro .kicker{color:var(--terra)} .intro .kicker::before{background:var(--terra)}
+  .intro h2{font-size:clamp(40px,5.4vw,78px);margin:22px 0 26px;color:var(--ink)}
+  .intro h2 em{color:var(--terra)}
+  .intro p{font-size:16.5px;color:#4d423c;margin-bottom:16px;max-width:560px}
+  .intro-sign{font-family:'Bodoni Moda',serif;font-style:italic;font-size:22px;color:var(--wine);margin-top:24px}
+  .collage{position:relative;height:640px}
+  .collage img{position:absolute;object-fit:cover;box-shadow:0 30px 70px rgba(27,19,16,.28)}
+  .collage .c1{left:0;top:0;width:62%;height:78%}
+  .collage .c2{right:0;bottom:0;width:50%;height:56%;border:10px solid var(--paper)}
+  .collage .vert{position:absolute;right:-6px;top:8px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+  .collage .badge{position:absolute;left:44%;top:60%;transform:translate(-50%,-50%);width:128px;height:128px;border-radius:50%;background:var(--wine);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .collage .badge b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1}
+  .collage .badge span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-top:6px;padding:0 14px}
+
+  /* ANFORE full-bleed */
+  .anfore{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+  .anfore .bg{position:absolute;inset:0;background:url('assets/vinificazione-anfora.jpg') center/cover no-repeat;transform:scale(1.02)}
+  .anfore::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,9,8,.94) 0%,rgba(13,9,8,.8) 42%,rgba(13,9,8,.35) 100%),linear-gradient(0deg,var(--night),transparent 30%)}
+  .anfore-in{position:relative;z-index:2;width:100%;padding:120px 0}
+  .anfore-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .anfore h2{font-size:clamp(44px,6.6vw,100px);margin:20px 0 26px}
+  .anfore h2 em{color:var(--terra2)}
+  .anfore p{font-size:16.5px;color:rgba(239,230,216,.86);max-width:600px;margin-bottom:14px}
+  .eras{display:flex;gap:0;margin:34px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .era{flex:1;padding:18px 18px 18px 0}
+  .era + .era{border-left:1px solid var(--line);padding-left:22px}
+  .era b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px;color:var(--gold)}
+  .era span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(239,230,216,.7)}
+  .virtues{display:grid;gap:0;margin-top:26px}
+  .virtue{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(201,164,106,.18)}
+  .virtue i{font-family:'Bodoni Moda',serif;font-style:italic;font-size:24px;color:var(--terra2)}
+  .virtue b{display:block;font-weight:600;font-size:15px;margin-bottom:2px}
+  .virtue span{font-size:14px;color:rgba(239,230,216,.74)}
+
+  /* VIDEO cinematic */
+  .film{background:var(--night);padding:120px 0 110px}
+  .film-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+  .film h2{font-size:clamp(40px,5.6vw,82px);margin-top:18px}
+  .film h2 em{color:var(--terra2)}
+  .film-head p{max-width:380px;color:rgba(239,230,216,.72);font-size:15px}
+  .screen{position:relative;background:#000;box-shadow:0 40px 100px rgba(0,0,0,.6);overflow:hidden}
+  .screen video{width:100%;aspect-ratio:1280/548;object-fit:cover;background:#000}
+  .film .wrap{max-width:none;padding:0}
+  .film-head,.film-foot{max-width:1320px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px}
+  .film .screen{box-shadow:none}
+  .film-head{margin-bottom:40px}
+  .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(13,9,8,.1),rgba(13,9,8,.55));border:0;width:100%;transition:opacity .4s}
+  .play.hide{opacity:0;pointer-events:none}
+  .play .ring{width:118px;height:118px;border-radius:50%;border:1px solid rgba(239,230,216,.7);display:flex;align-items:center;justify-content:center;background:rgba(13,9,8,.35);backdrop-filter:blur(4px);transition:transform .3s,background .3s}
+  .play:hover .ring{transform:scale(1.06);background:rgba(194,106,69,.55)}
+  .play .ring::after{content:"";border-left:26px solid #fbf5ea;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+  .film-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,230,216,.6)}
+
+  /* WINES magazine */
+  .wines{position:relative;background:var(--earth);padding:120px 0 130px;overflow:hidden}
+  .wines::before{content:"";position:absolute;inset:0;background:url('assets/hero-cantine-scuro.jpg') center/cover no-repeat;opacity:.16;filter:grayscale(.2)}
+  .wines .wrap{position:relative;z-index:2}
+  .wines-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:70px}
+  .wines h2{font-size:clamp(42px,6vw,90px);margin-top:18px}
+  .wines h2 em{color:var(--terra2)}
+  .wines-head p{max-width:340px;color:rgba(239,230,216,.72);font-size:15px;text-align:right}
+  .wine-row{display:grid;grid-template-columns:90px .8fr 1.3fr auto;gap:40px;align-items:center;padding:46px 0;border-top:1px solid var(--line);cursor:pointer;position:relative;transition:padding .35s}
+  .wine-row:last-child{border-bottom:1px solid var(--line)}
+  .wine-row::before{content:"";position:absolute;inset:0 -40px;background:linear-gradient(90deg,rgba(194,106,69,0),rgba(194,106,69,.14),rgba(194,106,69,0));opacity:0;transition:opacity .4s;pointer-events:none}
+  .wine-row:hover::before{opacity:1}
+  .wine-no{font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px;color:var(--gold)}
+  .wine-stage{position:relative;height:330px;display:flex;align-items:center;justify-content:center}
+  .wine-stage::after{content:"";position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:62%;height:26px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+  .wine-stage img{position:relative;z-index:1;max-height:320px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45));transition:transform .5s}
+  .wine-row:hover .wine-stage img{transform:translateY(-8px) scale(1.03)}
+  .wine-txt .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--terra2);margin-bottom:12px}
+  .wine-txt .tag.wood{color:var(--gold)}
+  .wine-txt h3{font-size:clamp(38px,4.4vw,64px);margin-bottom:8px}
+  .wine-txt .den{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(239,230,216,.62);margin-bottom:18px}
+  .wine-txt p{font-size:15.5px;color:rgba(239,230,216,.8);max-width:560px}
+  .wine-go{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);border-bottom:1px solid var(--gold);padding-bottom:4px;white-space:nowrap}
+
+  /* TERRITORY strip */
+  .land{background:var(--paper);color:var(--ink);padding:120px 0}
+  .land-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+  .land h2{font-size:clamp(40px,5.2vw,74px);margin:20px 0 24px}
+  .land h2 em{color:var(--terra)}
+  .land .kicker{color:var(--terra)} .land .kicker::before{background:var(--terra)}
+  .land p{color:#4d423c;font-size:16px;margin-bottom:14px}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:30px;border-top:1px solid rgba(27,19,16,.15)}
+  .fact{padding:18px 0;border-bottom:1px solid rgba(27,19,16,.15)}
+  .fact b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:32px;color:var(--wine)}
+  .fact span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .land-photos{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:end}
+  .land-photos img{width:100%;object-fit:cover}
+  .land-photos .l1{height:520px}
+  .land-photos .l2{height:340px}
+
+  /* ENOTURISMO full-bleed */
+  .eno{position:relative;overflow:hidden}
+  .eno .bg{position:absolute;inset:0;background:url('assets/drone-dji-0116.jpg') center/cover no-repeat}
+  .eno::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night) 0%,rgba(13,9,8,.78) 22%,rgba(13,9,8,.82) 80%,var(--night) 100%)}
+  .eno-in{position:relative;z-index:2;padding:130px 0 130px}
+  .eno h2{font-size:clamp(42px,6vw,92px);margin:20px 0 18px;max-width:1000px}
+  .eno h2 em{color:var(--terra2)}
+  .eno-lead{max-width:620px;color:rgba(239,230,216,.84);font-size:16.5px;margin-bottom:60px}
+  .eno-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:start}
+  .exp{border-top:1px solid var(--line);cursor:pointer;padding:26px 0 28px;display:grid;grid-template-columns:60px 1fr auto;gap:22px;align-items:start;transition:opacity .3s;opacity:.72}
+  .exp:last-of-type{border-bottom:1px solid var(--line)}
+  .exp.on,.exp:hover{opacity:1}
+  .exp .n{font-family:'Bodoni Moda',serif;font-style:italic;font-size:24px;color:var(--gold)}
+  .exp h3{font-size:clamp(28px,3vw,40px);margin-bottom:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .exp h3 small{font-family:'Manrope',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--line);color:var(--gold)}
+  .exp p{font-size:14.5px;color:rgba(239,230,216,.78);max-width:600px}
+  .exp .pr{font-family:'Bodoni Moda',serif;font-size:28px;white-space:nowrap}
+  .exp.on .n{color:var(--terra2)}
+  .exp.on h3{color:#fff}
+  .reserve{background:rgba(239,230,216,.96);color:var(--ink);padding:38px 36px;position:relative}
+  .reserve::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--terra)}
+  .reserve h3{font-size:36px;margin-bottom:6px}
+  .reserve .sub{font-size:13.5px;color:var(--muted);margin-bottom:24px}
+  .fld{margin-bottom:16px}
+  .fld label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+  .fld input,.fld select{width:100%;padding:12px 0;border:0;border-bottom:1px solid rgba(27,19,16,.3);background:transparent;font-family:inherit;font-size:15px;color:var(--ink);border-radius:0}
+  .fld input:focus,.fld select:focus{outline:none;border-color:var(--terra)}
+  .res-sum{font-family:'Bodoni Moda',serif;font-style:italic;font-size:19px;color:var(--wine);margin:18px 0 20px}
+  .res-ok{display:none;margin-top:18px;border-left:2px solid var(--terra);padding:4px 0 4px 14px;font-size:13.5px}
+  .res-ok.show{display:block}
+  .res-ok .msg{font-style:italic;margin:6px 0;color:#3c302a}
+  .eno-note{margin-top:34px;font-size:13px;color:rgba(239,230,216,.66);font-style:italic}
+
+
+  /* GALLERY real photos */
+  .gallery{background:var(--paper);padding:0 0 120px}
+  .gal-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;align-items:stretch}
+  .gal-grid figure{position:relative;margin:0;overflow:hidden;height:460px}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .gal-grid figure:hover img{transform:scale(1.05)}
+  .gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(180deg,transparent,rgba(13,9,8,.78));color:#fbf5ea;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  @media (max-width:1000px){.gal-grid{grid-template-columns:1fr 1fr}.gal-grid figure{height:380px}.gal-grid figure:nth-child(2){grid-column:1/-1;order:-1}}
+  @media (max-width:640px){.gallery{padding:0 0 80px}.gal-grid{grid-template-columns:1fr;gap:10px}.gal-grid figure,.gal-grid figure:nth-child(2){height:300px;grid-column:auto}}
+  /* CONTACT */
+  .contact{position:relative;min-height:70vh;display:flex;align-items:center;overflow:hidden}
+  .contact .bg{position:absolute;inset:0;background:url('assets/video-poster-cantine.jpg') center/cover no-repeat}
+  .contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,9,8,.95),rgba(13,9,8,.7) 55%,rgba(13,9,8,.45))}
+  .contact-in{position:relative;z-index:2;width:100%;padding:110px 0}
+  .contact h2{font-size:clamp(42px,6vw,92px);margin:20px 0 30px;max-width:900px}
+  .contact h2 em{color:var(--terra2)}
+  .cinfo{display:grid;grid-template-columns:repeat(3,auto);gap:18px 60px;justify-content:start;margin-bottom:36px}
+  .cinfo div span{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .cinfo div b{font-weight:400;font-size:16px}
+  footer{background:#050303;color:rgba(239,230,216,.6);text-align:center;font-size:12.5px;padding:28px 20px;border-top:1px solid var(--line)}
+  footer a{color:var(--terra2);text-decoration:underline}
+
+  /* MODAL */
+  .modal{position:fixed;inset:0;z-index:120;background:rgba(5,3,3,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .mcard{background:var(--paper);color:var(--ink);max-width:880px;width:100%;max-height:92vh;overflow-y:auto;position:relative}
+  .mclose{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(27,19,16,.2);background:transparent;font-size:20px;color:var(--ink);z-index:2}
+  .mgrid{display:grid;grid-template-columns:280px 1fr}
+  .mstage{background:radial-gradient(ellipse at 50% 70%,#2a1d18,#120c0a);display:flex;align-items:center;justify-content:center;padding:40px 20px;min-height:420px}
+  .mstage img{max-height:400px;width:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+  .mbody{padding:46px 44px}
+  .mbody .tag{font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--terra)}
+  .mbody h3{font-size:48px;margin:10px 0 6px}
+  .mbody .den{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .mbody .story{color:#4d423c;font-size:15px;margin-bottom:20px}
+  .mspecs{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;border-top:1px solid rgba(27,19,16,.15);padding-top:18px}
+  .mspecs div:last-child{grid-column:span 2}
+  .mspecs span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .mspecs strong{font-weight:500;font-size:14px}
+  .mlink{display:inline-block;margin-top:24px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--terra);padding-bottom:3px}
+
+  @media (max-width:1000px){
+    nav.links,.nav-cta{display:none}
+    .menu-btn{display:inline-block}
+    .hero-grid,.intro-grid,.anfore-grid,.land-grid,.eno-grid{grid-template-columns:1fr}
+    .hero-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}
+    .collage{height:520px}
+    .wines-head{grid-template-columns:1fr}
+    .wines-head p{text-align:left}
+    .wine-row{grid-template-columns:60px .7fr 1.3fr;gap:24px}
+    .wine-go{grid-column:3;justify-self:start}
+    .scroll-hint{display:none}
+  }
+  @media (max-width:640px){
+    .film-head,.film-foot{padding-left:22px;padding-right:22px}
+    .wrap{padding:0 22px}
+    .nav{padding:14px 22px}
+    .brand img{height:34px;width:34px}
+    .brand span{font-size:17px}
+    .hero{min-height:92svh;align-items:flex-start}
+    .hero-in{padding:196px 0 56px}
+    .hero h1{margin:16px 0 22px}
+    .hero h1{font-size:clamp(46px,13vw,64px)}
+    .hero-meta{gap:18px 26px}
+    .intro,.film,.wines,.land{padding:80px 0}
+    .collage{height:440px}
+    .collage .badge{width:104px;height:104px}
+    .anfore-in,.eno-in,.contact-in{padding:80px 0}
+    .eras{flex-direction:column}
+    .era + .era{border-left:0;border-top:1px solid var(--line);padding-left:0}
+    .play .ring{width:84px;height:84px}
+    .wine-row{grid-template-columns:1fr;gap:10px;padding:36px 0;text-align:left}
+    .wine-stage{height:280px}
+    .wine-stage img{max-height:270px}
+    .wine-go{grid-column:auto}
+    .land-photos .l1{height:360px}.land-photos .l2{height:250px}
+    .exp{grid-template-columns:40px 1fr}
+    .exp .pr{grid-column:2}
+    .reserve{padding:28px 22px}
+    .cinfo{grid-template-columns:1fr}
+    .mgrid{grid-template-columns:1fr}
+    .mstage{min-height:300px}.mstage img{max-height:280px}
+    .mbody{padding:30px 22px}
+    .mbody h3{font-size:38px}
+    .mspecs{grid-template-columns:1fr}.mspecs div:last-child{grid-column:auto}
+  }
+  @media (prefers-reduced-motion:reduce){.hero .bg{animation:none}}
+  section[id]{scroll-margin-top:118px}
+  @media (max-width:640px){section[id]{scroll-margin-top:184px} .fact b{font-size:26px} .fact{padding-right:10px}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><strong>Proposta C — Immersiva &amp; Sensoriale</strong> · Anteprima monopagina realizzata da Viti Preziose con foto, video e testi del sito di Cantine Lipari — il sito definitivo sarà organizzato nelle sue pagine dedicate e personalizzato con il nuovo materiale dell’azienda.</div>
+
+<header id="hdr">
+  <div class="nav">
+    <a href="#top" class="brand"><img src="assets/logo-header.png" alt="Cantine Lipari"><span>Cantine Lipari</span></a>
+    <nav class="links">
+      <a href="#cantina" data-it="La Cantina" data-en="The Winery">La Cantina</a>
+      <a href="#anfore" data-it="Le Anfore" data-en="Amphorae">Le Anfore</a>
+      <a href="#film" data-it="Il Film" data-en="The Film">Il Film</a>
+      <a href="#vini" data-it="I Vini" data-en="Wines">I Vini</a>
+      <a href="#enoturismo" data-it="Enoturismo" data-en="Wine Tourism">Enoturismo</a>
+    </nav>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Lingua"><button type="button" class="on" data-lang="it">IT</button><button type="button" data-lang="en">EN</button></div>
+      <a href="#enoturismo" class="btn btn-terra nav-cta" style="padding:11px 20px" data-it="Prenota" data-en="Book">Prenota</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#cantina">La Cantina</a><a href="#anfore">Le Anfore</a><a href="#film">Il Film</a><a href="#vini">I Vini</a><a href="#enoturismo">Enoturismo</a><a href="#contatti">Contatti</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="bg" role="img" aria-label="Vigneti di Cantine Lipari al tramonto"></div>
+  <div class="hero-in">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker" data-it="Santa Lucia del Mela · Monti Peloritani · Sicilia" data-en="Santa Lucia del Mela · Peloritani Mountains · Sicily">Santa Lucia del Mela · Monti Peloritani · Sicilia</span>
+        <h1 data-it="La terra,<br>il tempo,<br><em>l’anfora.</em>" data-en="The land,<br>time,<br><em>the amphora.</em>">La terra,<br>il tempo,<br><em>l’anfora.</em></h1>
+      </div>
+      <div class="hero-side">
+        <p data-it="A 350 metri, sul colle San Cono, Francesco Lipari e la sua famiglia coltivano vitigni autoctoni siciliani davanti all’orizzonte delle Isole Eolie. Vini naturali, nati da fermentazione spontanea e custoditi nella terracotta." data-en="At 350 metres, on Colle San Cono, Francesco Lipari and his family grow native Sicilian grapes facing the Aeolian Islands. Natural wines, born of spontaneous fermentation and guarded in terracotta.">A 350 metri, sul colle San Cono, Francesco Lipari e la sua famiglia coltivano vitigni autoctoni siciliani davanti all’orizzonte delle Isole Eolie. Vini naturali, nati da fermentazione spontanea e custoditi nella terracotta.</p>
+        <div class="hero-ctas">
+          <a href="#film" class="btn btn-terra" data-it="▶ Guarda il film" data-en="▶ Watch the film">▶ Guarda il film</a>
+          <a href="#vini" class="btn btn-line" data-it="I quattro vini" data-en="The four wines">I quattro vini</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hero-meta">
+        <div><b>2014</b><span data-it="Nasce la cantina" data-en="Winery founded">Nasce la cantina</span></div>
+        <div><b>3</b><span data-it="Ettari di famiglia" data-en="Family hectares">Ettari di famiglia</span></div>
+        <div><b>4</b><span data-it="Vini, di cui 3 in anfora" data-en="Wines, 3 in amphora">Vini, di cui 3 in anfora</span></div>
+        <div><b>350 m</b><span data-it="Sul livello del mare" data-en="Above sea level">Sul livello del mare</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" data-it="Scorri" data-en="Scroll">Scorri</div>
+</section>
+
+<section class="intro" id="cantina">
+  <div class="wrap intro-grid">
+    <div class="collage">
+      <img class="c1" src="assets/vigneto-cantina.jpg" alt="Vigneti di Cantine Lipari sotto la parete rocciosa" loading="lazy">
+      <img class="c2" src="assets/maschere-cantina.jpg" alt="Vini di Cantine Lipari e maschera in ceramica siciliana" loading="lazy">
+      <div class="vert">Contrada Timpanara · Colle San Cono</div>
+      <div class="badge"><b>50%</b><span data-it="vigne ad alberello" data-en="bush-trained vines">vigne ad alberello</span></div>
+    </div>
+    <div>
+      <span class="kicker" data-it="Artigiani del Vino" data-en="Wine Artisans">Artigiani del Vino</span>
+      <h2 data-it="Vivere la viticoltura <em>come un dono</em>" data-en="Living viticulture <em>as a gift</em>">Vivere la viticoltura <em>come un dono</em></h2>
+      <p data-it="Le Cantine Lipari nascono nel 2014 a Santa Lucia del Mela (Messina), in Contrada Timpanara, su un territorio collinare denominato “San Cono” a circa 350 metri sul livello del mare, alle pendici dei Monti Peloritani, di fronte all’orizzonte di Capo Milazzo e delle Isole Eolie." data-en="Cantine Lipari was founded in 2014 in Santa Lucia del Mela (Messina), Contrada Timpanara, on the hill called “San Cono”, about 350 metres above sea level, on the slopes of the Peloritani Mountains, facing Capo Milazzo and the Aeolian Islands.">Le Cantine Lipari nascono nel 2014 a Santa Lucia del Mela (Messina), in Contrada Timpanara, su un territorio collinare denominato “San Cono” a circa 350 metri sul livello del mare, alle pendici dei Monti Peloritani, di fronte all’orizzonte di Capo Milazzo e delle Isole Eolie.</p>
+      <p data-it="Un antico terreno di famiglia di circa 3 ettari, su strati calcarei e argillosi, coltivato metà a spalliera e metà ad alberello, con sei vitigni autoctoni della Sicilia: Nero d’Avola, Nocera, Nerello Cappuccio, Grillo, Catarratto e Inzolia." data-en="An ancestral family estate of about 3 hectares on limestone and clay soils, half espalier and half bush-trained, with six native Sicilian grapes: Nero d’Avola, Nocera, Nerello Cappuccio, Grillo, Catarratto and Inzolia.">Un antico terreno di famiglia di circa 3 ettari, su strati calcarei e argillosi, coltivato metà a spalliera e metà ad alberello, con sei vitigni autoctoni della Sicilia: Nero d’Avola, Nocera, Nerello Cappuccio, Grillo, Catarratto e Inzolia.</p>
+      <div class="intro-sign" data-it="«Un vero patrimonio umano, tramandato da secoli.»" data-en="“A true human heritage, handed down for centuries.”">«Un vero patrimonio umano, tramandato da secoli.»</div>
+    </div>
+  </div>
+</section>
+
+<section class="anfore" id="anfore">
+  <div class="bg" role="img" aria-label="Macerazione sulle bucce in anfora di terracotta"></div>
+  <div class="anfore-in">
+    <div class="wrap anfore-grid">
+      <div>
+        <span class="kicker" data-it="Il cuore della cantina" data-en="The heart of the cellar">Il cuore della cantina</span>
+        <h2 data-it="Settemila anni<br>chiusi in un’<em>anfora</em>" data-en="Seven thousand years<br>held in an <em>amphora</em>">Settemila anni<br>chiusi in un’<em>anfora</em></h2>
+        <p data-it="Le anfore di terracotta sono considerate i più antichi contenitori utilizzati per produrre, conservare e trasportare il vino. Una storia millenaria che inizia in Georgia circa 7000 anni fa, nei Kvevri sotterrati; i Greci le chiamavano Pithos, i Romani Dolium." data-en="Terracotta amphorae are considered the oldest vessels used to make, store and transport wine. A millennial history that begins in Georgia about 7,000 years ago, in buried Kvevri; the Greeks called them Pithos, the Romans Dolium.">Le anfore di terracotta sono considerate i più antichi contenitori utilizzati per produrre, conservare e trasportare il vino. Una storia millenaria che inizia in Georgia circa 7000 anni fa, nei Kvevri sotterrati; i Greci le chiamavano Pithos, i Romani Dolium.</p>
+        <div class="eras">
+          <div class="era"><b>Kvevri</b><span data-it="Georgia · 7000 anni fa" data-en="Georgia · 7,000 years ago">Georgia · 7000 anni fa</span></div>
+          <div class="era"><b>Pithos</b><span data-it="Antichi Greci" data-en="Ancient Greeks">Antichi Greci</span></div>
+          <div class="era"><b>Dolium</b><span data-it="Romani" data-en="Romans">Romani</span></div>
+        </div>
+      </div>
+      <div class="virtues">
+        <div class="virtue"><i>i.</i><div><b data-it="Nessun aroma ceduto" data-en="No added aromas">Nessun aroma ceduto</b><span data-it="Rispetto al legno, la terracotta non modifica il profilo del vino: mantiene l’identità del vitigno e del territorio." data-en="Unlike wood, terracotta does not alter the wine’s profile: it preserves the identity of grape and terroir.">Rispetto al legno, la terracotta non modifica il profilo del vino: mantiene l’identità del vitigno e del territorio.</span></div></div>
+        <div class="virtue"><i>ii.</i><div><b data-it="Microssigenazione naturale" data-en="Natural micro-oxygenation">Microssigenazione naturale</b><span data-it="La terracotta è traspirante: durante l’affinamento il vino respira lentamente, senza intervento dell’uomo." data-en="Terracotta breathes: during ageing the wine evolves slowly, without human intervention.">La terracotta è traspirante: durante l’affinamento il vino respira lentamente, senza intervento dell’uomo.</span></div></div>
+        <div class="virtue"><i>iii.</i><div><b data-it="Macerazione sulle bucce" data-en="Skin maceration">Macerazione sulle bucce</b><span data-it="Raccolta manuale, bucce a contatto con il mosto, fermentazione spontanea: così nascono i nostri vini in anfora." data-en="Hand harvest, skins in contact with the must, spontaneous fermentation: this is how our amphora wines are born.">Raccolta manuale, bucce a contatto con il mosto, fermentazione spontanea: così nascono i nostri vini in anfora.</span></div></div>
+        <div class="virtue"><i>iv.</i><div><b data-it="Tre vini su quattro" data-en="Three wines out of four">Tre vini su quattro</b><span data-it="Artemisio, Nauloco e Dròmos / Trecento nascono in anfora; il Mamertino Rosso DOC riposa in botti tonneaux." data-en="Artemisio, Nauloco and Dròmos / Trecento are made in amphora; Mamertino Rosso DOC rests in oak tonneaux.">Artemisio, Nauloco e Dròmos / Trecento nascono in anfora; il Mamertino Rosso DOC riposa in botti tonneaux.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="wrap">
+    <div class="film-head">
+      <div>
+        <span class="kicker" data-it="Il video di Cantine Lipari" data-en="The Cantine Lipari film">Il video di Cantine Lipari</span>
+        <h2 data-it="Dalla vigna <em>all’anfora</em>" data-en="From the vine <em>to the amphora</em>">Dalla vigna <em>all’anfora</em></h2>
+      </div>
+      <p data-it="Il vostro film, oggi presente nella pagina Cantina, diventa un momento cinematografico a tutta larghezza: vigneti, vendemmia, anfore di terracotta e calici in poco più di un minuto." data-en="Your film, currently on the Winery page, becomes a full-width cinematic moment: vineyards, harvest, terracotta amphorae and glasses in just over a minute.">Il vostro film, oggi presente nella pagina Cantina, diventa un momento cinematografico a tutta larghezza: vigneti, vendemmia, anfore di terracotta e calici in poco più di un minuto.</p>
+    </div>
+    <div class="screen">
+      <video id="filmVideo" controls playsinline preload="metadata" poster="assets/video-poster-cinema.jpg">
+        <source src="assets/cantine-cinema.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="play" id="playBtn" aria-label="Riproduci il video"><span class="ring"></span></button>
+    </div>
+    <div class="film-foot"><span>Cantine Lipari · Santa Lucia del Mela (ME)</span><span data-it="Durata 1:13" data-en="Duration 1:13">Durata 1:13</span></div>
+  </div>
+</section>
+
+<section class="wines" id="vini">
+  <div class="wrap">
+    <div class="wines-head">
+      <div>
+        <span class="kicker" data-it="La collezione" data-en="The collection">La collezione</span>
+        <h2 data-it="Quattro vini,<br><em>un solo territorio</em>" data-en="Four wines,<br><em>one territory</em>">Quattro vini,<br><em>un solo territorio</em></h2>
+      </div>
+      <p data-it="Tocca un vino per aprire la sua scheda, con i dati delle vostre schede tecniche e il PDF originale da scaricare." data-en="Tap a wine to open its sheet, with the data from your technical sheets and the original PDF to download.">Tocca un vino per aprire la sua scheda, con i dati delle vostre schede tecniche e il PDF originale da scaricare.</p>
+    </div>
+
+    <article class="wine-row" data-wine="artemisio" tabindex="0">
+      <div class="wine-no">01</div>
+      <div class="wine-stage"><img src="assets/vino-artemisio.png" alt="Artemisio Rosso IGP" loading="lazy"></div>
+      <div class="wine-txt"><span class="tag" data-it="Vinificato in anfora · 8 mesi" data-en="Terracotta amphora · 8 months">Vinificato in anfora · 8 mesi</span><h3>Artemisio Rosso</h3><div class="den">IGP Terre Siciliane</div><p>Nero d’Avola, Nocera, Nerello Cappuccio. Dedicato all’antico tempio di Artemide nella Valle del Mela: elegante, minerale, di lunga persistenza.</p></div>
+      <span class="wine-go" data-it="Scopri →" data-en="Discover →">Scopri →</span>
+    </article>
+    <article class="wine-row" data-wine="nauloco" tabindex="0">
+      <div class="wine-no">02</div>
+      <div class="wine-stage"><img src="assets/vino-nauloco.png" alt="Nauloco Bianco IGP" loading="lazy"></div>
+      <div class="wine-txt"><span class="tag" data-it="Vinificato in anfora · 6 mesi" data-en="Terracotta amphora · 6 months">Vinificato in anfora · 6 mesi</span><h3>Nauloco Bianco</h3><div class="den">IGP Terre Siciliane</div><p>Grillo, Catarratto, Inzolia. Il nome dell’antico porto greco-romano tra Milazzo e Capo Peloro: giallo dorato, frutta secca e agrumi, secco e deciso.</p></div>
+      <span class="wine-go" data-it="Scopri →" data-en="Discover →">Scopri →</span>
+    </article>
+    <article class="wine-row" data-wine="dromos" tabindex="0">
+      <div class="wine-no">03</div>
+      <div class="wine-stage"><img src="assets/vino-dromos.png" alt="Dròmos / Trecento" loading="lazy"></div>
+      <div class="wine-txt"><span class="tag" data-it="Vinificato in anfora · 300 bottiglie" data-en="Terracotta amphora · 300 bottles">Vinificato in anfora · 300 bottiglie</span><h3>Dròmos / Trecento</h3><div class="den">IGP Terre Siciliane</div><p>Nocera in purezza. 300 bottiglie da 300 alberelli a 300 m s.l.m. in contrada Drò, lungo l’antico passaggio greco-romano; 24 mesi in bottiglia.</p></div>
+      <span class="wine-go" data-it="Scopri →" data-en="Discover →">Scopri →</span>
+    </article>
+    <article class="wine-row" data-wine="mamertino" tabindex="0">
+      <div class="wine-no">04</div>
+      <div class="wine-stage"><img src="assets/vino-mamertino.png" alt="Mamertino Rosso DOC" loading="lazy"></div>
+      <div class="wine-txt"><span class="tag wood" data-it="Vinificato in legno · tonneaux" data-en="Oak · tonneaux">Vinificato in legno · tonneaux</span><h3>Mamertino Rosso</h3><div class="den">Mamertino D.O.C.</div><p>Il vino amato da Giulio Cesare, raffigurato in etichetta. Armonioso e avvolgente, 7 mesi in botti tonneaux. Premio Vino Gastronomico ME–DOC 2023.</p></div>
+      <span class="wine-go" data-it="Scopri →" data-en="Discover →">Scopri →</span>
+    </article>
+  </div>
+</section>
+
+<section class="land" id="territorio">
+  <div class="wrap land-grid">
+    <div>
+      <span class="kicker" data-it="Il territorio mamertino" data-en="The Mamertino land">Il territorio mamertino</span>
+      <h2 data-it="Tra i Peloritani<br>e <em>le Eolie</em>" data-en="Between the Peloritani<br>and <em>the Aeolian Islands</em>">Tra i Peloritani<br>e <em>le Eolie</em></h2>
+      <p data-it="Un territorio ricco di storia e di cultura greco-romana, dove la riscoperta delle antiche tradizioni incontra la passione per la viticoltura e la valorizzazione del Mamertino." data-en="A land rich in history and Graeco-Roman culture, where the rediscovery of ancient traditions meets a passion for viticulture and the Mamertino territory.">Un territorio ricco di storia e di cultura greco-romana, dove la riscoperta delle antiche tradizioni incontra la passione per la viticoltura e la valorizzazione del Mamertino.</p>
+      <div class="facts">
+        <div class="fact"><b>300–350 m</b><span data-it="Altitudine dei vigneti" data-en="Vineyard altitude">Altitudine dei vigneti</span></div>
+        <div class="fact"><b>Sud / Sud-Est</b><span data-it="Esposizione" data-en="Exposure">Esposizione</span></div>
+        <div class="fact"><b>6</b><span data-it="Vitigni autoctoni" data-en="Native grape varieties">Vitigni autoctoni</span></div>
+        <div class="fact"><b data-it="Manuale" data-en="Hand-picked">Manuale</b><span data-it="Raccolta delle uve" data-en="Grape harvest">Raccolta delle uve</span></div>
+      </div>
+    </div>
+    <div class="land-photos">
+      <img class="l1" src="assets/DJI_0111_scuro.jpg" alt="Vendemmia tra i filari di Cantine Lipari" loading="lazy">
+      <img class="l2" src="assets/blog-anfore-web.jpg" alt="Le bottiglie di Cantine Lipari" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="gallery" aria-label="Galleria fotografica">
+  <div class="wrap gal-grid">
+    <figure><img src="assets/la-cantina.jpg" alt="Le anfore di terracotta nella cantina" loading="lazy"><figcaption data-it="Le anfore in cantina" data-en="The amphorae in the cellar">Le anfore in cantina</figcaption></figure>
+    <figure><img src="assets/degustazione-tavola.jpg" alt="Tavola di degustazione con i prodotti tipici del territorio" loading="lazy"><figcaption data-it="Degustazione con i prodotti del territorio" data-en="Tasting with local products">Degustazione con i prodotti del territorio</figcaption></figure>
+    <figure><img src="assets/mamertino-convegno.jpg" alt="Mamertino Rosso DOC" loading="lazy"><figcaption data-it="Mamertino Rosso DOC" data-en="Mamertino Rosso DOC">Mamertino Rosso DOC</figcaption></figure>
+  </div>
+</section>
+
+<section class="eno" id="enoturismo">
+  <div class="bg" role="img" aria-label="Vista aerea dei vigneti di Cantine Lipari"></div>
+  <div class="eno-in">
+    <div class="wrap">
+      <span class="kicker" data-it="Percorsi &amp; Degustazioni" data-en="Tours &amp; Tastings">Percorsi &amp; Degustazioni</span>
+      <h2 data-it="Vieni a scoprire<br><em>gli antichi sapori</em> della Sicilia." data-en="Come and discover<br><em>the ancient flavours</em> of Sicily.">Vieni a scoprire<br><em>gli antichi sapori</em> della Sicilia.</h2>
+      <p class="eno-lead" data-it="Tra i Monti Peloritani e il tramonto sull’arcipelago delle Eolie: passeggiate sul colle San Cono, visita alla cantina e degustazione con i prodotti tipici del territorio. Scegli il percorso e prova la richiesta di prenotazione." data-en="Between the Peloritani Mountains and the sunset over the Aeolian Islands: walks on Colle San Cono, a cellar visit and a tasting with local products. Choose your tour and try the booking request.">Tra i Monti Peloritani e il tramonto sull’arcipelago delle Eolie: passeggiate sul colle San Cono, visita alla cantina e degustazione con i prodotti tipici del territorio. Scegli il percorso e prova la richiesta di prenotazione.</p>
+
+      <div class="eno-grid">
+        <div>
+          <div class="exp on" data-exp="Sulle vie del Mamertino" data-exp-en="Along the Mamertino trails">
+            <div class="n">I</div>
+            <div><h3 data-it="Sulle vie del Mamertino" data-en="Along the Mamertino trails">Sulle vie del Mamertino</h3><p data-it="Trekking alla scoperta dei luoghi tipici del Mamertino: passeggiate lungo il colle San Cono, tra vigneti e uliveti, con la vista dei Peloritani, del promontorio di Milazzo e delle Eolie. Al rientro, visita alla cantina e degustazione con i prodotti tipici del territorio." data-en="Trekking through the typical places of the Mamertino: walks along Colle San Cono, among vineyards and olive groves, with views of the Peloritani, the Milazzo promontory and the Aeolian Islands. On return, a cellar visit and a tasting with local products.">Trekking alla scoperta dei luoghi tipici del Mamertino: passeggiate lungo il colle San Cono, tra vigneti e uliveti, con la vista dei Peloritani, del promontorio di Milazzo e delle Eolie. Al rientro, visita alla cantina e degustazione con i prodotti tipici del territorio.</p></div>
+            <div class="pr">50 €<small style="display:block;font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7" data-it="a persona" data-en="per person">a persona</small></div>
+          </div>
+          <div class="exp" data-exp="Antichi Sapori" data-exp-en="Ancient Flavours">
+            <div class="n">II</div>
+            <div><h3 data-it="Antichi Sapori" data-en="Ancient Flavours">Antichi Sapori</h3><p data-it="Un itinerario sensoriale alla scoperta delle etichette di Cantine Lipari accompagnate dai piatti tipici del territorio, con ingredienti di produzione locale. Percorso guidato della cantina e dei vigneti, all’insegna di un momento di relax immerso nella natura." data-en="A sensory itinerary discovering the Cantine Lipari labels paired with typical local dishes made with locally produced ingredients. A guided tour of the cellar and vineyards, for a moment of relaxation surrounded by nature.">Un itinerario sensoriale alla scoperta delle etichette di Cantine Lipari accompagnate dai piatti tipici del territorio, con ingredienti di produzione locale. Percorso guidato della cantina e dei vigneti, all’insegna di un momento di relax immerso nella natura.</p></div>
+            <div class="pr" style="font-size:15px;font-family:'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.8" data-it="Su richiesta" data-en="On request">Su richiesta</div>
+          </div>
+          <div class="exp" data-exp="Esperienza tra le anfore (esempio)" data-exp-en="Experience among the amphorae (example)">
+            <div class="n">III</div>
+            <div><h3><span data-it="Tra le anfore di terracotta" data-en="Among the terracotta amphorae">Tra le anfore di terracotta</span> <small data-it="Esempio · da definire" data-en="Example · to be defined">Esempio · da definire</small></h3><p data-it="Esempio di struttura per un’esperienza dedicata alle anfore, da completare con le vostre proposte, foto e prezzi del nuovo materiale." data-en="An example layout for an experience dedicated to the amphorae, to be completed with your proposals, photos and prices.">Esempio di struttura per un’esperienza dedicata alle anfore, da completare con le vostre proposte, foto e prezzi del nuovo materiale.</p></div>
+            <div class="pr" style="font-size:15px;font-family:'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.8" data-it="Su misura" data-en="Tailor-made">Su misura</div>
+          </div>
+        </div>
+
+        <div class="reserve">
+          <h3 data-it="Richiedi la tua visita" data-en="Request your visit">Richiedi la tua visita</h3>
+          <p class="sub" data-it="Anteprima del modulo: prepara la richiesta pronta da inviare su WhatsApp o via email." data-en="Preview: prepares a booking request ready to send via WhatsApp or email.">Anteprima del modulo: prepara la richiesta pronta da inviare su WhatsApp o via email.</p>
+          <div class="fld"><label data-it="Percorso" data-en="Tour">Percorso</label><input type="text" id="expInput" value="Sulle vie del Mamertino" readonly></div>
+          <div class="fld"><label data-it="Persone" data-en="Guests">Persone</label><select id="guests"><option>2</option><option selected>4</option><option>6</option><option>8</option></select></div>
+          <div class="fld"><label data-it="Data desiderata" data-en="Preferred date">Data desiderata</label><input type="date" id="date" value="2027-04-18"></div>
+          <div class="res-sum" id="sum">Sulle vie del Mamertino · 4 persone</div>
+          <button type="button" class="btn btn-dark" id="sendBtn" style="width:100%;justify-content:center" data-it="Prepara la richiesta" data-en="Prepare request">Prepara la richiesta</button>
+          <div class="res-ok" id="ok">
+            <b>Anteprima messaggio per Cantine Lipari (+39 328 55 61 757):</b>
+            <div class="msg" id="msg"></div>
+            <span style="color:var(--muted);font-size:12px">Sul sito definitivo il pulsante apre WhatsApp con il testo già compilato, oppure invia l’email.</span>
+          </div>
+        </div>
+      </div>
+      <p class="eno-note" data-it="Le esperienze, le foto e i prezzi dell’enoturismo saranno completati e personalizzati con il nuovo materiale di Cantine Lipari." data-en="Wine tourism experiences, photos and prices will be completed and personalised with the new material from Cantine Lipari.">Le esperienze, le foto e i prezzi dell’enoturismo saranno completati e personalizzati con il nuovo materiale di Cantine Lipari.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contatti">
+  <div class="bg" role="img" aria-label="Francesco Lipari tra le anfore di terracotta"></div>
+  <div class="contact-in">
+    <div class="wrap">
+      <span class="kicker" data-it="Contatti" data-en="Contacts">Contatti</span>
+      <h2 data-it="Le porte della cantina<br><em>sono aperte.</em>" data-en="The cellar doors<br><em>are open.</em>">Le porte della cantina<br><em>sono aperte.</em></h2>
+      <div class="cinfo">
+        <div><span data-it="Dove" data-en="Where">Dove</span><b>Contrada Timpanara, 98046 Santa Lucia del Mela (ME)</b></div>
+        <div><span data-it="Telefono" data-en="Phone">Telefono</span><b>(+39) 328 55 61 757</b></div>
+        <div><span>Email</span><b>info@cantinelipari.it</b></div>
+      </div>
+      <div class="hero-ctas">
+        <a href="tel:+393285561757" class="btn btn-terra" data-it="Chiama la cantina" data-en="Call the winery">Chiama la cantina</a>
+        <a href="mailto:info@cantinelipari.it" class="btn btn-line" data-it="Scrivi una email" data-en="Send an email">Scrivi una email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Cantine Lipari · Contrada Timpanara, 98046 Santa Lucia del Mela (ME) · P.IVA 01969550837<br>Anteprima Proposta C realizzata da Viti Preziose · <a href="index.html">Vedi anche le Proposte A e B</a></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mcard">
+    <button type="button" class="mclose" id="mclose" aria-label="Chiudi">×</button>
+    <div class="mgrid">
+      <div class="mstage"><img id="mimg" src="" alt=""></div>
+      <div class="mbody">
+        <span class="tag" id="mtag"></span>
+        <h3 id="mname"></h3>
+        <div class="den" id="mden"></div>
+        <p class="story" id="mstory"></p>
+        <div class="mspecs" id="mspecs"></div>
+        <a class="mlink" id="mlink" href="#" target="_blank" rel="noopener">Scarica la vostra scheda tecnica (PDF) →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WINES = {
+  artemisio:{sheet:"https://www.cantinelipari.it/wp-content/uploads/2022/12/artemisio_scheda_ita.pdf",name:"Artemisio Rosso",den:"IGP Terre Siciliane",mIt:"Vinificato in anfora di terracotta",mEn:"Vinified in terracotta amphora",img:"assets/vino-artemisio.png",
+    sIt:"Dedicato all’antico tempio eretto alla Dea greca Artemide nei pressi della Valle del Mela, venerata dagli antichi Romani come Diana Facellina.",sEn:"Dedicated to the ancient temple of the Greek goddess Artemis in the Mela Valley, worshipped by the Romans as Diana Facellina.",
+    g:"Nero d’Avola, Nocera, Nerello Cappuccio",macIt:"4 mesi sulle bucce in anfora di terracotta",macEn:"4 months on skins in terracotta amphora",vIt:"8 mesi in anfora di terracotta",vEn:"8 months in terracotta amphora",aIt:"4 mesi in bottiglia",aEn:"4 months in bottle",abv:"13,5% vol · 75 cl",
+    nIt:"Rosso porpora. Profilo olfattivo elegante con aromi di frutta matura; al palato pulito, di buona mineralità e di lunga persistenza.",nEn:"Purple red. Elegant nose of ripe fruit; clean on the palate, good minerality and long persistence."},
+  nauloco:{sheet:"https://www.cantinelipari.it/wp-content/uploads/2022/11/nauloco_scheda_ita.pdf",name:"Nauloco Bianco",den:"IGP Terre Siciliane",mIt:"Vinificato in anfora di terracotta",mEn:"Vinified in terracotta amphora",img:"assets/vino-nauloco.png",
+    sIt:"In epoca greco-romana lungo la costa tirrenica, tra Milazzo e Capo Peloro, sorgeva il “Nauloco”, un importante porto commerciale.",sEn:"In Graeco-Roman times, on the Tyrrhenian coast between Milazzo and Cape Peloro, stood “Nauloco”, an important trading port.",
+    g:"Grillo, Catarratto, Inzolia",macIt:"30 giorni sulle bucce in anfora di terracotta",macEn:"30 days on skins in terracotta amphora",vIt:"6 mesi in anfora di terracotta",vEn:"6 months in terracotta amphora",aIt:"Di pronta beva",aEn:"Ready to drink",abv:"13% vol · 75 cl",
+    nIt:"Giallo dorato. Sentori di frutta secca e agrumi; al palato secco e deciso, con un finale molto gradevole.",nEn:"Golden yellow. Dried fruit and citrus notes; dry and structured on the palate, with a very pleasant finish."},
+  dromos:{sheet:"https://www.cantinelipari.it/wp-content/uploads/2024/03/dromos_scheda_ita_2024.pdf",name:"Dròmos / Trecento",den:"IGP Terre Siciliane",mIt:"Vinificato in anfora di terracotta",mEn:"Vinified in terracotta amphora",img:"assets/vino-dromos.png",
+    sIt:"Prima vendemmia di 300 bottiglie di vino rosso nate da 300 alberelli di Nocera a 300 m s.l.m. presso contrada Drò.",sEn:"First vintage of 300 bottles of red wine from 300 bush-trained Nocera vines at 300 m a.s.l. in contrada Drò.",
+    g:"Nocera",macIt:"4 mesi sulle bucce in anfora di terracotta",macEn:"4 months on skins in terracotta amphora",vIt:"8 mesi in anfora di terracotta",vEn:"8 months in terracotta amphora",aIt:"24 mesi in bottiglia",aEn:"24 months in bottle",abv:"14% vol · 75 cl",
+    nIt:"Carminio vivace con riflessi rubino. Sentori di frutti rossi con note di noce moscata e pepe creolo; buona trama tannica e persistenza.",nEn:"Lively carmine with ruby highlights. Red fruit with nutmeg and pepper notes; good tannic texture and persistence."},
+  mamertino:{sheet:"https://www.cantinelipari.it/wp-content/uploads/2022/11/mamertino_scheda_ita.pdf",name:"Mamertino Rosso",den:"Mamertino D.O.C.",mIt:"Vinificato in botti tonneaux",mEn:"Aged in oak tonneaux",img:"assets/vino-mamertino.png",
+    sIt:"Un vino particolarmente pregiato e ricercato dallo stesso Giulio Cesare, al quale abbiamo dedicato l’illustrazione sull’etichetta.",sEn:"A particularly prized wine, appreciated by Julius Caesar himself, to whom the label illustration is dedicated.",
+    g:"Nero d’Avola, Nocera, Nerello Cappuccio",macIt:"Almeno 6–7 giorni sulle bucce",macEn:"At least 6–7 days on skins",vIt:"7 mesi in botti tonneaux",vEn:"7 months in oak tonneaux",aIt:"6 mesi in bottiglia",aEn:"6 months in bottle",abv:"13,5% vol · 75 cl",
+    nIt:"Rosso rubino intenso. Profilo olfattivo molto vivo con aromi di frutta matura; al palato ampio, armonioso e ricco di sfumature.",nEn:"Intense ruby red. Lively nose of ripe fruit; broad, harmonious and nuanced on the palate."}
+};
+let lang='it';
+const hdr=document.getElementById('hdr');
+const setHdr=()=>hdr.classList.toggle('solid',window.scrollY>40);
+const demoBar=document.querySelector('.demo-bar');
+const placeHdr=()=>{hdr.style.top=Math.max(0,demoBar.getBoundingClientRect().bottom)+'px';};
+placeHdr();window.addEventListener('scroll',placeHdr,{passive:true});window.addEventListener('resize',placeHdr);
+setHdr();window.addEventListener('scroll',setHdr,{passive:true});
+const drawer=document.getElementById('drawer');
+document.getElementById('menuBtn').addEventListener('click',()=>drawer.classList.toggle('open'));
+drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>drawer.classList.remove('open')));
+
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
+  lang=b.dataset.lang;
+  document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('[data-it][data-en]').forEach(el=>{el.innerHTML=el.dataset[lang];});
+  refreshBooking();
+}));
+
+const video=document.getElementById('filmVideo'), play=document.getElementById('playBtn');
+play.addEventListener('click',()=>{video.play();});
+video.addEventListener('play',()=>play.classList.add('hide'));
+video.addEventListener('ended',()=>play.classList.remove('hide'));
+
+const modal=document.getElementById('modal');
+function openWine(k){
+  const w=WINES[k]; if(!w) return; const en=lang==='en';
+  document.getElementById('mimg').src=w.img; document.getElementById('mimg').alt=w.name;
+  document.getElementById('mtag').textContent=en?w.mEn:w.mIt;
+  document.getElementById('mname').textContent=w.name;
+  document.getElementById('mden').textContent=w.den;
+  document.getElementById('mstory').textContent=en?w.sEn:w.sIt;
+  document.getElementById('mspecs').innerHTML=[
+    [en?'Grapes':'Vitigni',w.g],
+    [en?'Maceration':'Macerazione',en?w.macEn:w.macIt],
+    [en?'Vinification':'Vinificazione',en?w.vEn:w.vIt],
+    [en?'Ageing':'Affinamento',en?w.aEn:w.aIt],
+    [en?'Alcohol · Bottle':'Grado alcolico · Bottiglia',w.abv],
+    [en?'Tasting notes (from your technical sheet)':'Note organolettiche (dalla vostra scheda tecnica)',en?w.nEn:w.nIt]
+  ].map(([a,b])=>'<div><span>'+a+'</span><strong>'+b+'</strong></div>').join('');
+  const l=document.getElementById('mlink'); l.href=w.sheet; l.textContent=en?'Download your technical sheet (PDF) →':'Scarica la vostra scheda tecnica (PDF) →';
+  modal.classList.add('open'); document.body.style.overflow='hidden';
+}
+document.querySelectorAll('.wine-row').forEach(r=>{
+  r.addEventListener('click',()=>openWine(r.dataset.wine));
+  r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openWine(r.dataset.wine);}});
+});
+const closeM=()=>{modal.classList.remove('open');document.body.style.overflow='';};
+document.getElementById('mclose').addEventListener('click',closeM);
+modal.addEventListener('click',e=>{if(e.target===modal)closeM();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+
+let expEl=document.querySelector('.exp.on');
+const guests=document.getElementById('guests'), sum=document.getElementById('sum'), ok=document.getElementById('ok');
+const expName=()=> lang==='en' ? (expEl.dataset.expEn||expEl.dataset.exp) : expEl.dataset.exp;
+const people=n=> lang==='en' ? n+(n==='1'?' guest':' guests') : n+(n==='1'?' persona':' persone');
+function refreshBooking(){const n=expName(); document.getElementById('expInput').value=n; sum.textContent=n+' · '+people(guests.value);}
+const upd=refreshBooking;
+document.querySelectorAll('.exp').forEach(x=>x.addEventListener('click',()=>{
+  document.querySelectorAll('.exp').forEach(y=>y.classList.remove('on'));
+  x.classList.add('on'); expEl=x; ok.classList.remove('show'); upd();
+}));
+guests.addEventListener('change',upd);
+document.getElementById('sendBtn').addEventListener('click',()=>{
+  const d=document.getElementById('date').value; const en=lang==='en';
+  let dd;
+  if(d){const [y,m,g]=d.split('-'); dd=en?m+'/'+g+'/'+y:g+'/'+m+'/'+y;} else dd=en?'a date to be agreed':'data da concordare';
+  const box=ok.querySelector('b'), foot=ok.querySelector('span');
+  if(en){
+    box.textContent='Preview of the message for Cantine Lipari (+39 328 55 61 757):';
+    foot.textContent='On the final website the button opens WhatsApp with the text already filled in, or sends the email.';
+    document.getElementById('msg').textContent='Hello Cantine Lipari, I would like to check availability for “'+expName()+'” for '+people(guests.value)+' around '+dd+'. Thank you!';
+  } else {
+    box.textContent='Anteprima messaggio per Cantine Lipari (+39 328 55 61 757):';
+    foot.textContent='Sul sito definitivo il pulsante apre WhatsApp con il testo già compilato, oppure invia l’email.';
+    document.getElementById('msg').textContent='Buongiorno Cantine Lipari, vorrei richiedere disponibilità per “'+expName()+'” per '+people(guests.value)+' intorno al '+dd+'. Grazie!';
+  }
+  ok.classList.add('show');
+});
+</script>
+</body>
+</html>
